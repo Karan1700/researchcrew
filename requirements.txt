@@ -1,0 +1,10 @@
+streamlit
+crewai
+openai
+python-dotenv
+pydantic
+requests
+tiktoken
+crewai[tools]==1.9.3
+crewai[google-genai]
+python-dotenv
