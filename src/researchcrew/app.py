@@ -4,6 +4,13 @@ import sys
 import time
 import uuid
 import os
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+MAIN_PY = BASE_DIR / "main.py"
+OUTPUTS_DIR = BASE_DIR / "outputs"
+OUTPUTS_DIR.mkdir(exist_ok=True)
+
 
 st.set_page_config(
     page_title="AI Research SaaS",
@@ -45,7 +52,7 @@ if run and topic:
         env["PYTHONUTF8"] = "1"
 
         process = subprocess.Popen(
-            [sys.executable, "main.py", topic, run_id],
+            [sys.executable, str(MAIN_PY), topic, run_id],
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
@@ -66,13 +73,14 @@ if run and topic:
     st.success("✅ Research completed")
 
     # ---------- LOAD OUTPUT ----------
-    output_path = f"outputs/{run_id}.md"
+    output_path = OUTPUTS_DIR / f"{run_id}.md"
 
-    if os.path.exists(output_path):
+    if output_path.exists():
         with open(output_path, "r", encoding="utf-8") as f:
             output_area.markdown(f.read())
     else:
         output_area.error("❌ Output file was not generated.")
+
 
 # ---------- FOOTER ----------
 st.divider()
